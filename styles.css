@@ -1,0 +1,407 @@
+/* =========================================
+   VARIABLES CSS — Sistema de temas
+   Cambiar aquí para afectar todo el diseño
+   ========================================= */
+:root {
+  /* Fondo principal y superficie de la calculadora */
+  --bg-color:       #e4e9f0;
+  --surface-color:  #e4e9f0;
+
+  /* Sombras neumorphism (claro = sombra oscura + sombra blanca) */
+  --shadow-dark:    #b8c0cc;
+  --shadow-light:   #ffffff;
+
+  /* Color del texto */
+  --text-primary:   #2d3748;
+  --text-secondary: #718096;
+
+  /* Botones de números */
+  --btn-bg:         #e4e9f0;
+  --btn-text:       #2d3748;
+
+  /* Botones de función (clr, DEL, %) */
+  --func-bg:        #e4e9f0;
+  --func-text:      #667eea;
+
+  /* Botones de operador (+, -, *, /) */
+  --op-bg:          #e4e9f0;
+  --op-text:        #764ba2;
+
+  /* Botón igual "=" — siempre destaca */
+  --eq-bg-start:    #667eea;
+  --eq-bg-end:      #764ba2;
+  --eq-text:        #ffffff;
+
+  /* Display (pantalla) */
+  --display-bg:     #dde3ed;
+
+  /* Transición suave para cambio de tema */
+  --transition:     0.35s ease;
+}
+
+/* ============ MODO OSCURO ============ */
+body.dark-mode {
+  --bg-color:       #1a1d2e;
+  --surface-color:  #1e2235;
+
+  --shadow-dark:    #13162a;
+  --shadow-light:   #252940;
+
+  --text-primary:   #e2e8f0;
+  --text-secondary: #8892b0;
+
+  --btn-bg:         #1e2235;
+  --btn-text:       #e2e8f0;
+
+  --func-bg:        #1e2235;
+  --func-text:      #7f9cf5;
+
+  --op-bg:          #1e2235;
+  --op-text:        #b794f4;
+
+  --eq-bg-start:    #667eea;
+  --eq-bg-end:      #9f7aea;
+  --eq-text:        #ffffff;
+
+  --display-bg:     #16192b;
+}
+
+/* ============ RESET BÁSICO ============ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============ BODY ============ */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), color var(--transition);
+  /* Allow vertical scroll on tiny screens but NEVER horizontal */
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Fondo decorativo con gradiente suave */
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(102, 126, 234, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(118, 75, 162, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--transition);
+}
+
+/* ============ WRAPPER PRINCIPAL ============ */
+.calculator-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  /* Horizontal padding ensures content never touches edges */
+  padding: 20px clamp(8px, 4vw, 20px);
+  /* Prevents the wrapper itself from overflowing */
+  max-width: 100vw;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* ============ TOGGLE TEMA ============ */
+.theme-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+  user-select: none;
+  min-width: 65px;
+}
+
+/* El botón toggle en sí */
+.theme-toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  background-color: var(--btn-bg);
+  /* Sombra neumorphism interior */
+  box-shadow:
+    inset 3px 3px 6px var(--shadow-dark),
+    inset -3px -3px 6px var(--shadow-light);
+  transition: background-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+/* La bolita / thumb del toggle */
+.toggle-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--eq-bg-start), var(--eq-bg-end));
+  box-shadow: 2px 2px 5px var(--shadow-dark);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Mover el thumb al activar modo oscuro */
+body.dark-mode .toggle-thumb {
+  transform: translateX(24px);
+}
+
+/* ============ CALCULADORA ============ */
+.calculator {
+  background-color: var(--surface-color);
+  border-radius: 30px;
+  padding: clamp(16px, 4vw, 28px) clamp(14px, 4vw, 24px);
+  /* Fluid width: ideal 340px, shrinks down to 92vw on narrow screens */
+  width: clamp(min(92vw, 280px), 340px, 340px);
+  max-width: 100%;
+
+  /* Sombra neumorphism principal */
+  box-shadow:
+    10px 10px 30px var(--shadow-dark),
+    -10px -10px 30px var(--shadow-light);
+
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+/* ============ DISPLAY / PANTALLA ============ */
+.display {
+  background-color: var(--display-bg);
+  border-radius: 20px;
+  padding: 18px 22px 14px;
+  margin-bottom: 24px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+
+  /* Sombra interior (hundido) */
+  box-shadow:
+    inset 5px 5px 12px var(--shadow-dark),
+    inset -5px -5px 12px var(--shadow-light);
+
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+/* Expresión anterior (operación) */
+.display-expression {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  min-height: 20px;
+  word-break: break-all;
+  transition: color var(--transition);
+  letter-spacing: 0.5px;
+}
+
+/* Valor principal del display */
+.display-value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+  word-break: break-all;
+  transition: color var(--transition), font-size 0.15s ease;
+  line-height: 1.1;
+}
+
+/* Reducir fuente si el número es muy largo */
+.display-value.small  { font-size: 1.9rem; }
+.display-value.xsmall { font-size: 1.4rem; }
+
+/* ============ GRILLA DE BOTONES ============ */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 2.5vw, 14px);
+}
+
+/* ============ ESTILOS BASE DE BOTONES ============ */
+.btn {
+  aspect-ratio: 1;           /* Botones cuadrados que se redondean */
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  user-select: none;
+
+  /* Sombra neumorphism elevada */
+  box-shadow:
+    5px 5px 14px var(--shadow-dark),
+    -5px -5px 14px var(--shadow-light);
+
+  transition:
+    box-shadow 0.18s ease,
+    transform 0.12s ease,
+    background-color var(--transition),
+    color var(--transition);
+}
+
+/* Efecto ripple al hacer clic */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity 0.3s ease;
+}
+.btn:active::after { opacity: 1; }
+
+/* Presionado: sombra se viene hacia adentro */
+.btn:active {
+  box-shadow:
+    inset 3px 3px 8px var(--shadow-dark),
+    inset -3px -3px 8px var(--shadow-light);
+  transform: scale(0.95);
+}
+
+/* ============ VARIANTES DE BOTONES ============ */
+
+/* Números */
+.btn-number {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+.btn-number:hover {
+  box-shadow:
+    6px 6px 16px var(--shadow-dark),
+    -6px -6px 16px var(--shadow-light);
+}
+
+/* Funciones (clr, DEL, %) */
+.btn-function {
+  background-color: var(--func-bg);
+  color: var(--func-text);
+  font-size: 0.95rem;
+}
+.btn-function:hover {
+  box-shadow:
+    6px 6px 16px var(--shadow-dark),
+    -6px -6px 16px var(--shadow-light);
+}
+
+/* Operadores (+, -, ×, ÷) */
+.btn-operator {
+  background-color: var(--op-bg);
+  color: var(--op-text);
+  font-size: 1.3rem;
+}
+.btn-operator:hover {
+  box-shadow:
+    6px 6px 16px var(--shadow-dark),
+    -6px -6px 16px var(--shadow-light);
+}
+
+/* Botón igual "=" — destaca con gradiente de color */
+.btn-equals {
+  background: linear-gradient(135deg, var(--eq-bg-start), var(--eq-bg-end));
+  color: var(--eq-text);
+  font-size: 1.4rem;
+  box-shadow:
+    5px 5px 14px var(--shadow-dark),
+    -5px -5px 14px var(--shadow-light),
+    0 0 0 2px rgba(102, 126, 234, 0.15);
+}
+.btn-equals:hover {
+  box-shadow:
+    6px 6px 18px var(--shadow-dark),
+    -6px -6px 18px var(--shadow-light),
+    0 4px 20px rgba(102, 126, 234, 0.35);
+  transform: translateY(-1px);
+}
+.btn-equals:active {
+  box-shadow:
+    inset 3px 3px 8px rgba(0,0,0,0.3),
+    inset -3px -3px 8px rgba(255,255,255,0.1);
+  transform: scale(0.95) translateY(0);
+}
+
+/* Operador activo (seleccionado) */
+.btn-operator.active {
+  background: linear-gradient(135deg, var(--eq-bg-start), var(--eq-bg-end));
+  color: white;
+  box-shadow:
+    inset 3px 3px 8px rgba(0,0,0,0.2),
+    inset -3px -3px 8px rgba(255,255,255,0.05);
+}
+
+/* ============ ANIMACION DE ENTRADA (shake en error) ============ */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+.display.error {
+  animation: shake 0.45s ease;
+}
+
+/* ============ RESPONSIVE — MÓVIL ============ */
+/* ≤ 360px: pantallas muy pequeñas (Galaxy Fold, iPhone SE, etc.) */
+@media (max-width: 360px) {
+  .display {
+    padding: 12px 14px 10px;
+    margin-bottom: 16px;
+    min-height: 80px;
+  }
+
+  .display-value        { font-size: clamp(1.4rem, 7vw, 2.2rem); }
+  .display-value.small  { font-size: clamp(1.1rem, 5.5vw, 1.6rem); }
+  .display-value.xsmall { font-size: clamp(0.9rem, 4.5vw, 1.25rem); }
+
+  .btn {
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+    border-radius: 12px;
+  }
+  .btn-operator { font-size: clamp(1rem, 4vw, 1.15rem); }
+  .btn-equals   { font-size: clamp(1.1rem, 4.5vw, 1.25rem); }
+  .btn-function { font-size: clamp(0.75rem, 3.2vw, 0.95rem); }
+}
+
+/* ≤ 280px: pantallas extremadamente pequeñas */
+@media (max-width: 280px) {
+  .calculator {
+    border-radius: 20px;
+  }
+
+  .display {
+    border-radius: 14px;
+  }
+
+  .btn { border-radius: 10px; }
+}

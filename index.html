@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculadora web moderna con diseño neumorphism, modo claro/oscuro y operaciones básicas." />
+    <title>Calculadora Neumórfica</title>
+
+    <!-- Google Fonts: tipografía moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="light-mode">
+
+    <!-- Fondo con gradiente dinámico -->
+    <div class="bg-gradient"></div>
+
+    <!-- Contenedor principal de la calculadora -->
+    <main class="calculator-wrapper">
+
+      <!-- Toggle modo oscuro / claro -->
+      <div class="theme-toggle-container">
+        <span class="theme-label" id="theme-label">☀️ Claro</span>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Cambiar tema"
+          title="Alternar modo oscuro/claro"
+        >
+          <span class="toggle-thumb"></span>
+        </button>
+      </div>
+
+      <!-- Calculadora principal -->
+      <div class="calculator" role="main" aria-label="Calculadora">
+
+        <!-- Pantalla / Display -->
+        <section class="display" aria-live="polite" aria-label="Pantalla de resultado">
+          <!-- Expresión previa (operación en curso) -->
+          <div class="display-expression" id="display-expression"></div>
+          <!-- Valor actual o resultado -->
+          <div class="display-value" id="display-value">0</div>
+        </section>
+
+        <!-- Grilla de botones -->
+        <section class="buttons-grid" aria-label="Teclado de calculadora">
+
+          <!-- Fila 1: Clr, DEL, %, / -->
+          <button class="btn btn-function" id="btn-clear"   data-action="clear">clr</button>
+          <button class="btn btn-function" id="btn-delete"  data-action="delete">DEL</button>
+          <button class="btn btn-function" id="btn-percent" data-action="percent">%</button>
+          <button class="btn btn-operator" id="btn-divide"  data-value="/">÷</button>
+
+          <!-- Fila 2: 7, 8, 9, * -->
+          <button class="btn btn-number"   id="btn-7"       data-value="7">7</button>
+          <button class="btn btn-number"   id="btn-8"       data-value="8">8</button>
+          <button class="btn btn-number"   id="btn-9"       data-value="9">9</button>
+          <button class="btn btn-operator" id="btn-multiply" data-value="*">×</button>
+
+          <!-- Fila 3: 4, 5, 6, - -->
+          <button class="btn btn-number"   id="btn-4"       data-value="4">4</button>
+          <button class="btn btn-number"   id="btn-5"       data-value="5">5</button>
+          <button class="btn btn-number"   id="btn-6"       data-value="6">6</button>
+          <button class="btn btn-operator" id="btn-subtract" data-value="-">−</button>
+
+          <!-- Fila 4: 1, 2, 3, + -->
+          <button class="btn btn-number"   id="btn-1"       data-value="1">1</button>
+          <button class="btn btn-number"   id="btn-2"       data-value="2">2</button>
+          <button class="btn btn-number"   id="btn-3"       data-value="3">3</button>
+          <button class="btn btn-operator" id="btn-add"     data-value="+">+</button>
+
+          <!-- Fila 5: +/-, 0, ., = -->
+          <button class="btn btn-function" id="btn-sign"    data-action="sign">+/−</button>
+          <button class="btn btn-number"   id="btn-0"       data-value="0">0</button>
+          <button class="btn btn-number"   id="btn-decimal" data-action="decimal">.</button>
+          <button class="btn btn-equals"   id="btn-equals"  data-action="equals">=</button>
+
+        </section>
+      </div>
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
